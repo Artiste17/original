@@ -119,13 +119,12 @@ hash is recorded.
 
 - **v0.1.5.** SourceForge's record lists it in the same project, released 4 February 2009, before
   version control began: 2,139,348 bytes, MD5 `8d5c12b3b52eb03dbc9ebad08ab91816`. Its bytes are not held.
-  SourceForge no longer lists the file, and no copy matching the record has been found yet. `fetch.py`
-  searches the Internet Archive's captures of SourceForge's 2009 download paths. If a matching copy turns up,
-  `verify.py` selects v0.1.5 without any change to the rule.
-  - On 13 Dec 2026 that search could not complete: the Internet Archive's capture index answered 503 and 504.
-  - Its availability service did answer. It found no capture at nine likely 2009 addresses of the file,
-    including SourceForge's download and mirror paths.
-  - As a control, the same service did find the whitepaper's 2009 capture on the same mirror.
+  SourceForge's file listing for the project is empty today, and the Nakamoto Institute does not hold the file.
+  - `fetch.py` searches every Internet Archive capture under SourceForge's 2009 download paths: 22 mirror
+    hosts in two path layouts, plus the project's file pages.
+  - The search completed on 13 December 2026. The Archive holds SourceForge's 2009 listing page for the file,
+    but not the file itself.
+  - If a copy matching the record turns up anywhere, `verify.py` selects v0.1.5 without any change to the rule.
 - **Releases after v0.1.5** came after SVN revision 1 (30 August 2009), which another account committed,
   so they are outside G3. They are not in the 2009 record, and these scripts do not evaluate them.
 - **The file served today as `bitcoin-0.1.0.rar`** (2,132,686 bytes, MD5 `91e2dfa2af043eabbb38964cbf368500`)

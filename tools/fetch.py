@@ -56,12 +56,19 @@ def wayback_captures(pins):
         q = 'https://web.archive.org/cdx/search/cdx?' + urllib.parse.urlencode(
             {'url': prefix, 'matchType': 'prefix', 'output': 'json', 'filter': 'statuscode:200'})
         try:
-            body, ctype = get(q, timeout=60)
+            for attempt in range(4):                      # the index answers slowly and drops some queries
+                try:
+                    body, ctype = get(q, timeout=120)
+                    break
+                except urllib.error.HTTPError as e:
+                    if e.code not in (502, 503, 504) or attempt == 3:
+                        raise
+                    time.sleep(20 * (attempt + 1))
             if 'json' not in ctype and body.lstrip()[:1] not in (b'[', b''):
                 raise ValueError('not JSON (%s)' % ctype)
             rows = json.loads(body or b'[]')
         except urllib.error.HTTPError as e:
-            if e.code in (502, 503, 504):                 # an outage, not a missing file: stop asking
+            if e.code in (502, 503, 504):                 # still failing after retries: an outage, stop asking
                 print('   the Wayback Machine answered %d: its captures are skipped this run' % e.code)
                 _wayback['complete'] = False
                 return found
