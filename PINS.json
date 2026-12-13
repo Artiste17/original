@@ -1,0 +1,54 @@
+{
+  "record": {
+    "what": "SourceForge's own file-index feed for project 244765 (Bitcoin): byte size, MD5 and release time of every file it served, written by SourceForge's file API",
+    "file": "evidence/sourceforge-fileapi-rss_2009-11-28.xml",
+    "sha256": "c30fa751f96e01ef1f866ce7145fb96bff3ae55ac79dbc4edff59e9d0c042404",
+    "captured": "2009-11-28T20:30:45Z",
+    "refetch": "https://web.archive.org/web/20091128203045id_/http://sourceforge.net/api/file/index/project-id/244765/rss"
+  },
+  "version_control_root": {
+    "what": "the first revision of the project's SourceForge SVN repository, as archived by Software Heritage: svn revision 1, no parent",
+    "swh_revision": "ea330102d2859aa81bdf27b089071782a2cdb210",
+    "svn_revision": "1",
+    "svn_repo_uuid": "1a98c847-1fd6-4fd8-948a-caf3550aa51b",
+    "author": "sirius-m",
+    "date": "2009-08-30T03:46:39.615695+00:00",
+    "file": "evidence/swh-revision-ea330102.json",
+    "sha256": "f378365f30394e04f72d79aa868a96511603848ae370a6be0afdcf1fedb79932",
+    "refetch": "https://archive.softwareheritage.org/api/1/revision/ea330102d2859aa81bdf27b089071782a2cdb210/"
+  },
+  "mainnet_block_0": "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+  "mainnet_block_0_note": "the hash a Bitcoin mainnet node reports for height 0; compare it yourself with `getblockhash 0` on a mainnet node",
+  "mainnet_block_0_time": "2009-01-03T18:15:05+00:00",
+  "mainnet_block_0_time_note": "block 0's own timestamp; G4 requires the shipped binary to have been built after it",
+  "licence_text_sha256": ["bf78d9cb6275b70fc0dd8af1248e9fd8cb4327d854a0e39ceb1b2d9993a96220"],
+  "licence_text_note": "license.txt as shipped; only this exact text may contain the MIT boilerplate's own words 'copyright notice' and 'COPYRIGHT HOLDERS'",
+  "third_party_files": {
+    "src/sha.cpp": {
+      "sha256": ["e99fec6d660bf7b06f7455f41567c5454b04c63e0ad0ee16b51ef421110cd0b5"],
+      "reason": "public domain; its header names the Crypto++ library (5.5.2) and says it was modified by Wei Dai from Steve Reid's sha1.c"
+    },
+    "src/sha.h": {
+      "sha256": ["8b4c2faf5156b67491aa78ead117870999c807f7627afc6d223194416df02ede"],
+      "reason": "public domain; its header names the Crypto++ library (5.5.2)"
+    }
+  },
+  "archive_sources": [
+    "https://cdn.nakamotoinstitute.org/code/{file}"
+  ],
+  "wayback_mirror_paths": ["{host}/project/bitcoin/Bitcoin/", "{host}/sourceforge/bitcoin/"],
+  "wayback_other_prefixes": [
+    "sourceforge.net/projects/bitcoin/files/Bitcoin/", "prdownloads.sourceforge.net/bitcoin/",
+    "downloads.sourceforge.net/bitcoin/"
+  ],
+  "wayback_mirror_hosts": [
+    "dl.sourceforge.net",
+    "downloads.sourceforge.net", "prdownloads.sourceforge.net", "voxel.dl.sourceforge.net",
+    "heanet.dl.sourceforge.net", "internap.dl.sourceforge.net", "superb-east.dl.sourceforge.net",
+    "superb-west.dl.sourceforge.net", "kent.dl.sourceforge.net", "jaist.dl.sourceforge.net",
+    "nchc.dl.sourceforge.net", "garr.dl.sourceforge.net", "mesh.dl.sourceforge.net",
+    "switch.dl.sourceforge.net", "surfnet.dl.sourceforge.net", "ufpr.dl.sourceforge.net",
+    "softlayer.dl.sourceforge.net", "iweb.dl.sourceforge.net", "freefr.dl.sourceforge.net",
+    "sunet.dl.sourceforge.net", "netcologne.dl.sourceforge.net", "puzzle.dl.sourceforge.net"
+  ]
+}

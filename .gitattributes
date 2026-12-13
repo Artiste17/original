@@ -1,0 +1,3 @@
+# Every file here is hash-anchored: git must not change a byte on checkout.
+# The release files keep their original CRLF line endings, so no line-ending translation anywhere.
+* -text

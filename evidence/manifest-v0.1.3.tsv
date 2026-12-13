@@ -1,0 +1,50 @@
+# v0.1.3: every file in bitcoin-0.1.3.rar (sha256 3d73b1a80ce775e0cec7f9476644a6bf9b361e99567fd143807ad1d1c81b1756)
+# path	bytes	sha256	class	reason
+bitcoin.exe	6438912	72906601a2ca1de16b3b1cf2760f37969397781f6d46e3b767832d27470040ee	binary	compiled; its own strings identify code by others: Berkeley DB 4.7.25, wxWidgets, MinGW runtime
+libeay32.dll	1306630	d108cdff2922a60e0054718a84178a40526ba00401fa34a87fb055947c77a182	binary	compiled; its own strings identify code by others: OpenSSL 0.9.8h
+license.txt	1079	bf78d9cb6275b70fc0dd8af1248e9fd8cb4327d854a0e39ceb1b2d9993a96220	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+mingwm10.dll	11673	1badf3972d9a861a69fafb2c5e3282aecc30007b9d51c199806e542b32d7708f	binary	compiled; its own strings identify code by others: MinGW runtime
+readme.txt	1857	8e20b611f302f536db97bcd5153a3fd1dc3fe10fee432db875a03e395a0908dd	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/base58.h	5639	f74d61273812f0966968f4bdf5e42ff8cc28837f0df463fe09980065e84209eb	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/bignum.h	14096	c946d2678051772a771ec2ba9c33fee64d8c1d0c92b6a791d6637ba673b36fc0	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/db.cpp	16616	d30fa51dedf951e2a36abf7a2096be87c8e0b16bc82fb710de776b754ecd9bf5	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/db.h	10979	6f0abeb8ae108f9823783a71ef214824e9f6ab72e93990bc70838cd55a433eda	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/headers.h	1639	dac61d922a9cdce5f6f6a8acd0e5628721d865ce9bb54ded32b5fa9a7a6e202f	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/irc.cpp	7173	24eab76785cfd889ffbf80cee1c5674e1bee81064544a60f5bf79ed250a6180e	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/irc.h	317	f3c40402a7809562de6cc659e099ba9ccfee6f119958b7811ba82414edc42e7a	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/key.h	4639	f631451db96081b0eeb4ca74d2f9c221de934f1079b166077055f4d0cea63e68	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/license.txt	1079	bf78d9cb6275b70fc0dd8af1248e9fd8cb4327d854a0e39ceb1b2d9993a96220	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/main.cpp	83058	c7357a9bece0a9efc19de966f6a2c1c6a708918359b27a9c992a7a2873b2057a	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/main.h	33212	f134c66c90c9ee054573a4f3199a0231b95c9e7a26e1ee45a73748ff4ac3511e	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/makefile	2693	fa2f6c3031eb8625e24aa012fa7c0d6e17c7f61e7b9604d45cde5b7bfdade161	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/makefile.vc	2647	c00a4413d656f958120265590701e0fe2159020e474470726f826f1178d790ed	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/market.cpp	6938	81c15691f9ca4c0a0d66b4a4a95e631caf3f31af26575e5ab49f8db838fa6e39	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/market.h	3745	85aa4b054d749e094e641d41233384c1e7b58c84696b7be145ab53e6c0fbdbc4	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/net.cpp	32774	8fadb290c8ff9245fbbda7e246ea283be14438156e9935894d53a830889568a3	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/net.h	21397	46e9974eaa9b4182381131db12e4ed42d80fd0932ce96251cac78efbd624e43a	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/rc/addressbook16.bmp	1334	a8687dc93616ba8d56a44c4edd52e1b6dc93b87b97b8177a65b369b3e9c4f853	resource	bitmap image; carries no notice
+src/rc/addressbook16mask.bmp	126	a22071608f7e38b4b18f69d87123f6d7429710e8ea7b5370f1c86b14193fbf50	resource	bitmap image; carries no notice
+src/rc/addressbook20.bmp	1478	76fe6679da5c4d9fd763084a19d1d0cf0eb3fb78f8799ba064e912d1ab4b0b10	resource	bitmap image; carries no notice
+src/rc/addressbook20mask.bmp	142	392154912bd31605dee19df89e999db180bfa5a595a668ef097d5d3338fbedc8	resource	bitmap image; carries no notice
+src/rc/bitcoin.ico	22486	8571889ac8a29b5c2e537f3fb11973295fcffc8f9b348623aa87b3598e869033	resource	icon image; carries no notice
+src/rc/check.ico	766	8a1978ca70d9aa80942dac340a212d1e42650c21182e785cca99e586c9ccb620	resource	icon image; carries no notice
+src/rc/send16.bmp	1334	553d3ee80472f791d1da36600f534b702af159f98c54191031847f283f70715e	resource	bitmap image; carries no notice
+src/rc/send16mask.bmp	126	7297c773da79fc0ef61799b3b698274fd4f6d74d3c3a727ad6dff41358968191	resource	bitmap image; carries no notice
+src/rc/send16masknoshadow.bmp	126	08c7efff95fc90a198dd190e50761281cbfab42e17f064b7146d952d94601749	resource	bitmap image; carries no notice
+src/rc/send20.bmp	1478	b4959ca84a316e494e2d5b61f406e54344249ace24b854e90f34d5deaccf61c3	resource	bitmap image; carries no notice
+src/rc/send20mask.bmp	142	efb5d66bb902a281406d3b5cc4092008dbdcb5c77b298c06b3ef79e8bfa16160	resource	bitmap image; carries no notice
+src/readme.txt	2664	dc0b70534e186d74e268c5fc21c050d565139b6dc79e39a2d220a23c8e48af1c	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/script.cpp	35279	347c7526932d42a4d10ae487150b709e2ead737aa4b05f50aa9e2eefeb05a5b5	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/script.h	17707	f905858b5d6d4593a3051b593c45fb5a8dd4cd38b5636c5e4456060b034fa218	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/serialize.h	39878	6b4bf47d96a73d53b396b5d19940dba3cc7eb21db46f2f13555ff533ceb72a9c	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/sha.cpp	19000	e99fec6d660bf7b06f7455f41567c5454b04c63e0ad0ee16b51ef421110cd0b5	third-party	public domain; its header names the Crypto++ library (5.5.2) and says it was modified by Wei Dai from Steve Reid's sha1.c
+src/sha.h	5023	8b4c2faf5156b67491aa78ead117870999c807f7627afc6d223194416df02ede	third-party	public domain; its header names the Crypto++ library (5.5.2)
+src/ui.cpp	97185	bec80418526c9fe45f3b83c99c0a708363942df271d3f048c18fec6ebff8fa63	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/ui.h	11922	a99010147ea081ecbf22f6c3ce80954f1fe7fec72e26cc15a11f246dd6a271c4	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/ui.rc	602	a9cd94ed8280943bc35724ca7a53c46f2b167dce27adeca248920c5c16ff46b7	resource	resource script: only ICON, BITMAP and #include lines; carries no notice
+src/uibase.cpp	108295	a6270e7d73012541cd086a5ca1d9b06ad8ec3422e2e3ce1c9ce0a064f0c350da	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/uibase.h	27772	945c2abf4280518a6d1ede7319e835fb3df82674e8a907ec4a2d1e8c74674eab	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/uint256.h	25269	54818c679957094352ca5a6d7b7d131cfa7052ee54d8481053f87f57217b0c59	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/uiproject.fbp	841798	60a494786f42edd610c7cf23c6a6427f2897cf78fc99604a5d0a471859ae2305	resource	wxFormBuilder project (XML) the user-interface code is generated from; carries the notice only inside its text, not as a file header; no copyright line naming anyone else
+src/util.cpp	9610	9fff6bc6eb125a2afffc7cde2643dfb054ddc0d9d71c3e87c5b3f238b3bfb054	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line
+src/util.h	11482	1411b8f3ff7c712ea80f98587e3b8a9cf05b81a1dc8c45021bbf491de6292534	work	carries the notice "Copyright (c) 2009 Satoshi Nakamoto" and the MIT licence text or pointer; no other copyright line

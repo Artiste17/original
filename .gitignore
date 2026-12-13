@@ -1,0 +1,4 @@
+# Release archives are fetched by tools/fetch.py and checked against the 2009 record; not committed.
+artifacts/
+__pycache__/
+*.part
