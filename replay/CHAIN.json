@@ -1,0 +1,31 @@
+{
+ "what": "the real Bitcoin blocks of 2009, fetched from the Bitcoin network",
+ "last_height": 32489,
+ "last_hash": "00000000827b23e7fcdd7fd189c7c61224542d98921e5f6a28e9e5b777b9db69",
+ "last_time_utc": "2009-12-31T23:44:29+00:00",
+ "first_2010_height": 32490,
+ "blocks_file": "artifacts/chain/blocks-2009.dat",
+ "blocks_file_format": "for each height from 0: 4-byte little-endian length, then the block as serialized on the wire",
+ "blocks_file_sha256": "ec5361252d17feae5f0eba7ea7ec738a25d5269d59ad0bc63e48e23e18071a33",
+ "blocks_checked": "each carries its checked header, lists no transaction twice, and rebuilds its merkle root",
+ "headers_file": "artifacts/chain/headers.dat",
+ "headers_file_sha256": "41b86052356c5368fe29ab6c5c1265dfddbcc6c74ee3c3f767c486b1588e62b3",
+ "headers_checked_to_height": 979984,
+ "headers_checked_to_hash": "000000000000000000001d3fd0ec0583335d3f9a8f2076deb1393f37124eaa17",
+ "headers_checked_to_time_utc": "2026-12-13T13:12:28+00:00",
+ "headers_chainwork_hex": "1605f4b6fe3c0c7b1ad394bdc",
+ "headers_checked": "every header from 0: parent link, proof of work, difficulty retarget rule, median-time rule",
+ "fetch": {
+  "fetched_utc": "2026-12-13T13:37:19Z",
+  "source": "Bitcoin full-node peers found through the DNS seeds listed in replay/fetch_chain.py",
+  "note": "all peers came from the same DNS seeds; agreement means their best chain and ours coincide",
+  "other_peers_agreeing": 2,
+  "other_peers_disagreeing": 0,
+  "other_peer_answers": [
+   "peer reporting height 979984: its best chain ends at a block of ours",
+   "a peer did not answer (ConnectionError)",
+   "peer reporting height 979985: it continues our chain from height 979984"
+  ],
+  "confirmed_utc": "2026-12-13T13:47:36Z"
+ }
+}

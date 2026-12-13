@@ -124,15 +124,22 @@ held here.
   SourceForge no longer lists the file, and no copy matching the record has been found yet. `fetch.py`
   searches the Internet Archive's captures of SourceForge's 2009 download paths. If a matching copy turns up,
   `verify.py` selects v0.1.5 without any change to the rule.
+  - On 13 Dec 2026 that search could not complete: the Internet Archive's capture index answered 503 and 504.
+  - Its availability service did answer. It found no capture at nine likely 2009 addresses of the file,
+    including SourceForge's download and mirror paths.
+  - As a control, the same service did find the whitepaper's 2009 capture on the same mirror.
 - **Releases after v0.1.5** came after SVN revision 1 (30 August 2009), which another account committed,
   so they are outside G3. They are not in the 2009 record, and these scripts do not evaluate them.
 - **The file served today as `bitcoin-0.1.0.rar`** (2,132,686 bytes, MD5 `91e2dfa2af043eabbb38964cbf368500`)
   matches no row in the record, and `fetch.py` rejects it.
 
-## Planned, not yet done
+## The replay: the original program, given the real chain of 2009
 
-Run the release's own `bitcoin.exe`, unmodified, on an isolated machine. Feed it the real blocks of the 2009
-chain from block 0, and record which of them the original program accepts.
+[`replay/`](replay/) runs the release's own `bitcoin.exe`, unmodified, under Wine on a machine with no network but
+loopback, and serves it the real blocks of 2009: heights 0 to 32,489, fetched from the Bitcoin network and anchored
+by every header to the tip at the time of fetching ([`replay/CHAIN.json`](replay/CHAIN.json)). The verdict is read from the
+program's own block file and log. See [`replay/README.md`](replay/README.md). A completed run writes its verdict to
+`replay/RESULT.json`; until that file exists, no run has been completed.
 
 ## Licence
 
