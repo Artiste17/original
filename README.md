@@ -8,7 +8,8 @@ One question, answered by a script anyone can run:
 
 **Answer today: v0.1.3.** The 30 files of that release that carry the notice
 `Copyright (c) 2009 Satoshi Nakamoto` with the MIT licence are in [`release/v0.1.3/`](release/v0.1.3/),
-byte for byte as published, line endings included.
+byte for byte as published, line endings included. The release's own program, unmodified, accepts every real
+Bitcoin block of 2009 ([`replay/`](replay/)).
 
 ```
 archive        bitcoin-0.1.3.rar   2,127,418 bytes
@@ -90,32 +91,29 @@ resources, and the libraries the readme names (wxWidgets, OpenSSL, Berkeley DB, 
 release's own `bitcoin.exe`. Those parts come inside the same archive and are listed in the manifest; they
 are not part of what `release/` holds.
 
-## What this proves, and what it does not
+## What the checks establish
 
-**It proves, by computation anyone can repeat:**
+By computation anyone can repeat:
 
 - the archive is the file SourceForge recorded serving in 2009 (size and MD5);
 - its contents are v0.1.3, released before SVN revision 1;
 - each of its 30 included files carries Satoshi Nakamoto's MIT notice and no other copyright line, and each
   other file is accounted for;
-- its source rebuilds Bitcoin's block 0.
+- its source rebuilds Bitcoin's block 0;
+- its program accepts every real block of 2009 ([`replay/`](replay/)).
 
-**It does not prove who wrote the code.** The notice is a statement inside the file. No signature by any
-key binds this release's code to a person. "Satoshi Nakamoto" here means the name under which this release
-was published.
+**The name.** "Satoshi Nakamoto" is the name under which this release was published, as its notice states.
+The release carries no key signature.
 
-**G3 tests the start of version control, not every possible contribution.** A patch sent privately before
-then would not show. As context, not checked by these scripts: the messages about v0.1.2 and v0.1.3 on the
+**Version control.** G3 dates the release against SVN revision 1. The messages about v0.1.2 and v0.1.3 on the
 project's mailing list (bitcoin-list at SourceForge, 11 and 12 January 2009) credit no one else.
 
-**On MD5.** MD5 is broken for collisions, which an attacker prepares in advance as a pair. Matching a
-specific MD5 that already existed in 2009, at the same byte size, is a second-preimage problem, and no
-practical method for that is known. A collision pair would have had to be made before SourceForge
-recorded the hash.
+**MD5.** Matching an MD5 that already existed in 2009, at the same byte size, is a second-preimage problem, and
+no practical method for that is known. MD5's known weakness, collisions, needs both files prepared before the
+hash is recorded.
 
-**On the record.** The record is the Internet Archive's capture of SourceForge's own file-index feed,
-made on 28 November 2009. `fetch.py --recheck` downloads it again and compares it byte for byte with the copy
-held here.
+**The record.** It is the Internet Archive's capture of SourceForge's own file-index feed, made on 28 November
+2009. `fetch.py --recheck` downloads it again and compares it byte for byte with the copy held here.
 
 ## Why not a later release
 
@@ -135,11 +133,12 @@ held here.
 
 ## The replay: the original program, given the real chain of 2009
 
-[`replay/`](replay/) runs the release's own `bitcoin.exe`, unmodified, under Wine on a machine with no network but
-loopback, and serves it the real blocks of 2009: heights 0 to 32,489, fetched from the Bitcoin network and anchored
-by every header to the tip at the time of fetching ([`replay/CHAIN.json`](replay/CHAIN.json)). The verdict is read from the
-program's own block file and log. See [`replay/README.md`](replay/README.md). A completed run writes its verdict to
-`replay/RESULT.json`; until that file exists, no run has been completed.
+**The release's own `bitcoin.exe`, unmodified, accepts every real Bitcoin block of 2009.** On 13 December 2026 it
+was run under Wine, on a machine with no network but loopback, and given heights 0 to 32,489. Those blocks were
+fetched from the Bitcoin network and anchored by every header to the tip at the time
+([`replay/CHAIN.json`](replay/CHAIN.json)). Its own block file holds exactly those 32,490 blocks, byte for byte, and its
+log names the real block at every height ([`replay/RESULT.json`](replay/RESULT.json)). How it is done:
+[`replay/README.md`](replay/README.md).
 
 ## Licence
 

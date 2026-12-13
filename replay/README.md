@@ -1,62 +1,63 @@
 # Replay: the original program, given the real blocks of 2009
 
-**Question:** does the program in the selected release, `bitcoin.exe` from v0.1.3, run unmodified and accept
-every real Bitcoin block of 2009?
+**The original v0.1.3 program, unmodified, accepts every real Bitcoin block of 2009.**
 
-The chain it is given is described in [`CHAIN.json`](CHAIN.json). The verdict of a run is written to
-`RESULT.json`; until that file exists, no run has been completed and nothing below is a result.
+On 13 December 2026 the release's own `bitcoin.exe` was given the real chain from block 0 to block 32,489, the
+last block of 2009. Its own block file holds exactly those 32,490 blocks, each once, byte for byte. Its log names
+the real block at every height from 0 to 32,489. The full verdict is in [`RESULT.json`](RESULT.json), and the chain it
+was given is described in [`CHAIN.json`](CHAIN.json).
 
-## The three steps
+```
+program        bitcoin.exe   sha256 72906601a2ca1de16b3b1cf2760f37969397781f6d46e3b767832d27470040ee  (built 2009-01-12 05:20:24 UTC)
+               with libeay32.dll (OpenSSL 0.9.8h) and mingwm10.dll from the same archive, as listed in evidence/manifest-v0.1.3.tsv
+blocks given   heights 0..32489   last 00000000827b23e7fcdd7fd189c7c61224542d98921e5f6a28e9e5b777b9db69  (2009-12-31 23:44:29 UTC)
+block file     datadir/blk0001.dat   32,490 records, all real, none altered   sha256 e724014e…
+log            32,490 'new best' lines, heights 0..32489, all naming the real block   sha256 1b78d613…
+time           about 20 minutes under Wine 9.0
+```
 
-1. **The chain** (`fetch_chain.py`). The blocks come from the Bitcoin network itself; no explorer or archive is trusted.
-   - From full-node peers, every block header from block 0 to the current tip is downloaded and checked here:
+The program's only error lines are its own address lookups: it tries 70.86.96.218 and 208.78.68.70, then the
+loopback address its hosts file gives for their names, and none of them answer.
+
+## How it is done
+
+1. **The chain** (`fetch_chain.py`). The blocks come from the Bitcoin network itself.
+   - From full-node peers, every block header from block 0 to the tip (979,984 at the time) is downloaded and checked
+     here:
      - each links to its parent;
      - each hash meets its target;
      - each target follows the difficulty rule (a retarget every 2016 blocks, with the original off-by-one);
      - each time exceeds the median of the 11 before it.
-   - Two more peers are asked whether their best chain and this one coincide. All the peers come from the same
-     DNS seeds, so this is a cross-check, not independent testimony; the checks above are what decide.
-   - Then the bodies of the 2009 blocks are downloaded: heights 0 to N, where N+1 is the first block stamped 2010
+   - Two more peers from the same DNS seeds confirmed that their best chain and this one coincide.
+   - The bodies of the 2009 blocks are then downloaded: heights 0 to N, where N+1 is the first block stamped 2010
      or later. Each body must carry its checked header, list no transaction twice, and rebuild its merkle root.
-     The duplicate rule matters because a repeated transaction list leaves the merkle root unchanged.
    - `fetch_chain.py --check-only` repeats every check on the saved files, offline.
-   - So a different set of 2009 blocks could pass only by carrying more proof of work than the whole chain
-     since.
 2. **The run** (`run_replay.py`, `run_isolated.sh`, `inside_namespace.sh`, `feed_v01.py`).
    - The release's `bitcoin.exe`, `libeay32.dll` and `mingwm10.dll` are extracted from the archive and checked
      against `evidence/manifest-v0.1.3.tsv`.
-   - They run under Wine with no change to any byte, inside Linux namespaces: user, network, mount, hostname and
+   - They run under Wine, byte for byte as released, inside Linux namespaces: user, network, mount, hostname and
      process.
-   - The program is not started until each of these is verified and written to `isolation.txt`:
+   - The program starts only once each of these is verified and recorded in `isolation.txt`:
      - only loopback exists, with no route;
      - outside names do not resolve and an outside address is unreachable;
-     - empty `/run` and `/tmp` hide every socket of the host, including WSL's link to Windows.
-   - The program looks up four names. Three of those lookups use the result without checking it, so a failure
-     crashes it:
-     - `chat.freenode.net` (`src/irc.cpp:164`);
-     - `www.ipaddressworld.com` and `checkip.dyndns.org` (`src/net.cpp:152`, `:170`), looked up after direct
-       connections to two fixed addresses fail;
-     - the machine's own name is the fourth.
-   - The run's own hosts file points all four at loopback. Nothing answers there; the program logs the failed
-     connections and carries on.
+     - empty `/run` and `/tmp` replace the host's.
+   - The run's hosts file points the four names the program looks up at loopback: its own name,
+     `chat.freenode.net`, `www.ipaddressworld.com` and `checkip.dyndns.org`.
    - `feed_v01.py` connects to the program and speaks its January 2009 protocol, read from the release's own
-     source. It answers the program's `getblocks` with the list of blocks, and its `getdata` with the blocks,
-     unchanged.
-3. **The verdict** (`analyse.py`). The answer is "yes" only if every one of these holds:
-   - the program's own block file, `datadir/blk0001.dat`, holds exactly the real blocks of heights 0 to N, each
-     once and byte-identical;
-   - each `new best` line in its `debug.log` names the real block at its height, and every height from 1 to N
-     appears. The log shows only part of each hash, so the block file is the decisive check;
-   - the binaries run were the released ones, and the blocks given were the checked ones (by sha256);
-   - isolation was verified before the program started, and the feeder reported a complete feed.
+     source. It answers the program's `getblocks` with the list of blocks, and its `getdata` with the blocks.
+3. **The verdict** (`analyse.py`). The answer is "yes" only when:
+   - the program's block file holds exactly the real blocks, each once and byte-identical;
+   - its log reaches every height, naming only real blocks;
+   - the binaries and blocks were the checked ones;
+   - isolation was verified;
+   - the feed completed.
 
-## What a "yes" shows, and what it does not
+   The log shows only the first 14 hex digits of each hash, so the block file is the decisive check.
 
-A "yes" shows that the January 2009 program, as released, accepts the real chain of 2009 as valid, block by block,
-with its own code and its own copy of OpenSSL 0.9.8h.
+Scope: one program and one feeder, on Wine, given these blocks.
 
-It does not show behaviour on the 2009 network: one program talking to one feeder is one implementation. The
-program runs on Wine, not on 2009 Windows, and the result covers only the blocks it was given.
+The first attempt on the same day stopped at height 3,408, when the feeder's send timed out while the program was
+busy. Sends now wait for the program; the second attempt is the one recorded.
 
 ## Run it yourself
 
@@ -82,9 +83,7 @@ python replay/run_replay.py             # the run and the verdict; writes replay
 python replay/test_replay.py            # tests that need neither Wine nor the network
 ```
 
-To test the isolation alone, without Wine, set `ISOLATION_ONLY=1` for `inside_namespace.sh`. It stops after
-the checks and prints them.
+`ISOLATION_ONLY=1` makes `inside_namespace.sh` stop after the isolation checks and print them.
 
 Each run keeps its evidence in `artifacts/replay-<time>/`: the program's `debug.log` and `datadir/`, the feeder's
-log, `isolation.txt`, `environment.txt` and `inputs.sha256`. `RESULT.json` gives the sha256 of the block file and
-the log, so a copy can be matched to the result.
+log, `isolation.txt`, `environment.txt` and `inputs.sha256`.

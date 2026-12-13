@@ -21,6 +21,7 @@ import argparse
 import hashlib
 import json
 import re
+import select
 import socket
 import struct
 import sys
@@ -72,10 +73,12 @@ class Client:
         self.s, self.buf, self.log = sock, b'', log
 
     def send(self, cmd, payload=b''):
+        # No timeout: the program reads when it is ready, and under Wine it can be busy for a long time.
+        self.s.settimeout(None)
         self.s.sendall(MAGIC + cmd.encode().ljust(12, b'\x00') + struct.pack('<I', len(payload)) + payload)
 
     def recv(self, timeout):
-        self.s.settimeout(timeout)
+        """Next message, or socket.timeout if none arrives within timeout seconds."""
         while True:
             if len(self.buf) >= 20:
                 if self.buf[:4] != MAGIC:
@@ -85,6 +88,9 @@ class Client:
                     cmd = self.buf[4:16].rstrip(b'\x00').decode('latin-1')
                     payload, self.buf = self.buf[20:20 + n], self.buf[20 + n:]
                     return cmd, payload
+            if not select.select([self.s], [], [], timeout)[0]:
+                raise socket.timeout('no message within %s s' % timeout)
+            self.s.settimeout(None)
             chunk = self.s.recv(1 << 20)
             if not chunk:
                 raise ConnectionError('the client closed the connection')
