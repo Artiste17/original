@@ -207,7 +207,7 @@ class Classification(unittest.TestCase):
                                              b'// Distributed under the MIT/X11 software license\n'), 'unclassified')
 
     def test_control_joint_holder_on_the_notice_line(self):
-        self.assertEqual(self.c('src/x.cpp', b'// Copyright (c) 2009 Satoshi Nakamoto and Hal Finney\n'
+        self.assertEqual(self.c('src/x.cpp', b'// Copyright (c) 2009 Satoshi Nakamoto and A. N. Other\n'
                                              b'// Distributed under the MIT/X11 software license\n'), 'unclassified')
 
     def test_control_boilerplate_words_outside_the_licence(self):
