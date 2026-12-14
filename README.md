@@ -139,8 +139,17 @@ fetched from the Bitcoin network and anchored by every header to the tip at the 
 log names the real block at every height ([`replay/RESULT.json`](replay/RESULT.json)). How it is done:
 [`replay/README.md`](replay/README.md).
 
+## Mining: the original program, making new blocks
+
+[`mining/`](mining/) runs the same `bitcoin.exe` as two nodes that start from 2009's block 0 and mine, on a closed
+network where they find each other over IRC the way the program did in January 2009. Nothing in the program is
+changed: what it needs (a server answering for `chat.freenode.net`, addresses it treats as routable, names that
+resolve) is provided around it. [`mining/README.md`](mining/README.md) sets out each need against the line of the
+source that has it, how the nodes are run and recorded, and the checks [`mining/verify_b.py`](mining/verify_b.py)
+applies to what they write.
+
 ## Licence
 
 - `release/`: the notice-bearing files of v0.1.3, under the MIT licence they carry (`release/v0.1.3/license.txt`).
-- `tools/`, `PINS.json` and these notes: [`LICENSE`](LICENSE).
+- `tools/`, `replay/`, `mining/`, `PINS.json` and these notes: [`LICENSE`](LICENSE).
 - `evidence/`: third-party records, held unmodified so the checks run offline.
