@@ -73,11 +73,16 @@ if [ "$ROLE" = irc ]; then
   cat > /etc/systemd/system/b-irc.service <<EOF
 [Unit]
 Description=chain B IRC server (ircd-hybrid) on $IRC_ADDRESS:6667
+Wants=network-online.target
 After=network-online.target
 [Service]
 User=irc
 Group=irc
 WorkingDirectory=/var/lib/obl-b-irc
+# ircd-hybrid keeps running without a listener if it cannot bind its address, so start it only once
+# the address is on the interface: after sealing, the boot's wait for the network can time out first.
+ExecStartPre=/bin/sh -c 'for i in \$(seq 120); do ip -4 -o addr show | grep -q " $IRC_ADDRESS/" && exit 0; sleep 1; done; echo "$IRC_ADDRESS not up"; exit 1'
+RestartSec=5
 ExecStart=/usr/sbin/ircd-hybrid -foreground -configfile /etc/obl-b/ircd.conf -logfile /var/lib/obl-b-irc/ircd.log -pidfile /var/lib/obl-b-irc/ircd.pid -klinefile /var/lib/obl-b-irc/kline.db -dlinefile /var/lib/obl-b-irc/dline.db -xlinefile /var/lib/obl-b-irc/xline.db -resvfile /var/lib/obl-b-irc/resv.db
 Restart=always
 [Install]
