@@ -40,6 +40,21 @@ The archive is not stored here. `fetch.py` downloads it and keeps it only if its
 of SourceForge's 2009 record, so the host it comes from does not have to be trusted. Rows that list the
 same bytes under two names are saved under both.
 
+### Run the CI tests locally
+
+From the repository root, run these tests with Python 3.9 or later:
+
+```bash
+python tools/test_verify.py
+python tools/test_fetch.py
+python replay/test_replay.py
+python mining/test_verify_b.py -v
+```
+
+These commands use the Python standard library. Test cases that need local historical block
+or header files report skips when those files are absent. GitHub Actions runs the four commands
+on pull requests and pushes to `main`.
+
 ## The gates
 
 `verify.py` evaluates every release row in the record, not a list we wrote:
