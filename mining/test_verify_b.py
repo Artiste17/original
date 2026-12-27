@@ -14,6 +14,8 @@ import struct
 import sys
 import tempfile
 import unittest
+from contextlib import contextmanager
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -81,6 +83,44 @@ class Units(unittest.TestCase):
         makes the target slightly harder: 0xffff * 2015/2016 -> 0xffde."""
         c = [{'time': k * 600, 'bits': vb.LIMIT_BITS} for k in range(2017)]
         self.assertEqual(vb.expected_bits(c, 2016), 0x1d00ffde)
+
+
+class Reports(unittest.TestCase):
+    def test_partial_json_write_preserves_the_previous_report(self):
+        capture = Capture([])
+        self.addCleanup(capture.close)
+        report = os.path.join(capture.dir, 'report.json')
+        previous = '{"previous": true}\n'
+        with open(report, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(previous)
+
+        existing_files = os.listdir(capture.dir)
+
+        @contextmanager
+        def partial_write(path, **kwargs):
+            with open(path, 'w', **kwargs) as stream:
+                def write_prefix(text):
+                    stream.write(text[:8])
+                    raise OSError('simulated report write failure')
+
+                yield mock.Mock(write=write_prefix)
+
+        def open_with_write_error(path, mode='r', **kwargs):
+            if mode == 'w':
+                return partial_write(path, **kwargs)
+            return open(path, mode, **kwargs)
+
+        with mock.patch.object(vb, 'open', open_with_write_error, create=True):
+            with self.assertRaisesRegex(OSError, 'simulated report write failure'):
+                vb.main([capture.dir, '--json', report])
+
+        with open(report, encoding='utf-8') as f:
+            self.assertEqual(f.read(), previous)
+        self.assertCountEqual(os.listdir(capture.dir), existing_files)
+
+        self.assertEqual(vb.main([capture.dir, '--json', report]), 1)
+        with open(report, encoding='utf-8') as f:
+            self.assertTrue(json.load(f)['failures'])
 
 
 @unittest.skipUnless(os.path.exists(CHAIN), 'artifacts/chain/blocks-2009.dat not fetched')

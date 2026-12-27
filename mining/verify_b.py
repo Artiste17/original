@@ -25,8 +25,10 @@ import glob
 import hashlib
 import json
 import os
+import shutil
 import struct
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAGIC = bytes.fromhex('f9beb4d9')
@@ -279,8 +281,14 @@ def main(argv=None):
     report['failures'] = failures
     text = json.dumps(report, indent=2)
     if a.json:
-        with open(a.json, 'w', encoding='utf-8', newline='\n') as f:
-            f.write(text + '\n')
+        destination = os.path.realpath(a.json)
+        with tempfile.TemporaryDirectory(prefix='.verify-b-', dir=os.path.dirname(destination)) as work:
+            staged = os.path.join(work, 'report.json')
+            with open(staged, 'w', encoding='utf-8', newline='\n') as f:
+                f.write(text + '\n')
+            if os.path.isfile(destination):
+                shutil.copymode(destination, staged)
+            os.replace(staged, destination)
     print(text)
     print('\n%s' % ('ALL CHECKS PASS' if not failures else '%d FAILURE(S)' % len(failures)))
     return 0 if not failures else 1
