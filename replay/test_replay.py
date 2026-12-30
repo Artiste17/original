@@ -304,5 +304,77 @@ class Headers(unittest.TestCase):
             self.assertEqual(fetch_chain.target_to_bits(fetch_chain.bits_to_target(bits)), bits)
 
 
+class ChainReportPaths(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.workspace = Path(temp.name)
+        self.root = self.workspace / 'checkout'
+        self.report = self.root / 'replay' / 'CHAIN.json'
+        self.report.parent.mkdir(parents=True)
+        self.report.write_text('{"fetch": {"source": "local fixture"}}', encoding='utf-8')
+
+    def check_only(self, storage, options):
+        storage.mkdir(parents=True, exist_ok=True)
+        blocks = fake_chain(2)
+        headers = b''.join(block[:80] for block in blocks)
+        (storage / 'headers.dat').write_bytes(headers)
+        write_blocks(storage / 'blocks-2009.dat', blocks[:1])
+
+        hashes = [dsha(block[:80]) for block in blocks]
+        checked = (hashes, [fetch_chain.YEAR_END - 1, fetch_chain.YEAR_END], 2)
+        args = [fetch_chain.__file__, '--check-only', *options]
+        checks = mock.patch.multiple(
+            fetch_chain, ROOT=str(self.root),
+            check_headers=mock.Mock(return_value=checked),
+            merkle_root=mock.Mock(return_value=blocks[0][36:68]),
+        )
+        with checks, mock.patch.object(sys, 'argv', args), mock.patch('builtins.print'):
+            self.assertEqual(fetch_chain.main(), 0)
+        record = load_json(self.report)
+        self.assertEqual(record['fetch'], {'source': 'local fixture'})
+        self.assertEqual(record['headers_file_sha256'], hashlib.sha256(headers).hexdigest())
+        self.assertEqual(
+            record['blocks_file_sha256'],
+            hashlib.sha256((storage / 'blocks-2009.dat').read_bytes()).hexdigest(),
+        )
+        return record
+
+    def test_check_only_records_the_inputs_it_read(self):
+        alternate = self.root / 'alternate inputs'
+        cases = (
+            (self.root / 'artifacts' / 'chain', [], 'artifacts/chain'),
+            (alternate, ['--out', str(alternate)], 'alternate inputs'),
+        )
+        for storage, options, report_directory in cases:
+            with self.subTest(storage=storage):
+                record = self.check_only(storage, options)
+                self.assertEqual(record['headers_file'], report_directory + '/headers.dat')
+                self.assertEqual(record['blocks_file'], report_directory + '/blocks-2009.dat')
+
+    def test_check_only_omits_the_directory_of_external_inputs(self):
+        for external in (self.workspace / 'external', self.root / '..' / 'external'):
+            with self.subTest(external=external):
+                record = self.check_only(external, ['--out', str(external)])
+                self.assertEqual(record['headers_file'], 'headers.dat')
+                self.assertEqual(record['blocks_file'], 'blocks-2009.dat')
+
+    def test_check_only_keeps_the_checkout_path_for_linked_storage(self):
+        target = self.workspace / 'external'
+        target.mkdir()
+        storage = self.root / 'artifacts' / 'chain'
+        storage.parent.mkdir()
+        try:
+            storage.symlink_to(target, target_is_directory=True)
+        except OSError as exc:
+            if os.name == 'nt' and getattr(exc, 'winerror', None) == 1314:
+                self.skipTest('creating directory symlinks requires Windows privileges')
+            raise
+
+        record = self.check_only(storage, [])
+        self.assertEqual(record['headers_file'], 'artifacts/chain/headers.dat')
+        self.assertEqual(record['blocks_file'], 'artifacts/chain/blocks-2009.dat')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
