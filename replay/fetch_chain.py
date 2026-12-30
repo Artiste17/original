@@ -318,21 +318,26 @@ def second_opinions(ips, used, hashes, want=2, attempts=8):
 # ---------------------------------------------------------------- the saved files, checked
 
 def report_input_path(path):
+    """Name an input in the public report without following symlinks."""
     try:
-        return path.relative_to(Path(ROOT).resolve()).as_posix()
+        relative = path.absolute().relative_to(ROOT)
     except ValueError:
-        return path.as_posix()
+        return path.name
+    # A parent component can leave the checkout, including through a symlink.
+    if '..' in relative.parts:
+        return path.name
+    return relative.as_posix()
 
 
 def check_files(out_dir, fetch_meta):
     """Re-check everything from the saved files alone, and return the CHAIN.json record."""
-    headers_path = Path(out_dir, 'headers.dat').resolve()
+    headers_path = Path(out_dir, 'headers.dat')
     with headers_path.open('rb') as f:
         data = f.read()
     headers = [data[k:k + 80] for k in range(0, len(data), 80)]
     hashes, times, work = check_headers(headers)
     n = next(h for h in range(len(times)) if times[h] >= YEAR_END) - 1
-    blocks_path = Path(out_dir, 'blocks-2009.dat').resolve()
+    blocks_path = Path(out_dir, 'blocks-2009.dat')
     with blocks_path.open('rb') as f:
         blob = f.read()
     i, h = 0, 0
