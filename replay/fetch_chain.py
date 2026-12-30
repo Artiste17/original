@@ -26,9 +26,11 @@ import hashlib
 import json
 import os
 import random
+import shutil
 import socket
 import struct
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -375,10 +377,16 @@ def check_files(out_dir, fetch_meta):
 
 
 def write_chain_json(record):
-    with open(os.path.join(ROOT, 'replay', 'CHAIN.json'), 'w', encoding='utf-8', newline='\n') as w:
-        json.dump(record, w, indent=1)
-        w.write('\n')
-    print(json.dumps(record, indent=1))
+    text = json.dumps(record, indent=1)
+    destination = Path(ROOT, 'replay', 'CHAIN.json').resolve()
+    with tempfile.TemporaryDirectory(prefix='.chain-report-', dir=destination.parent) as work:
+        staged = Path(work) / destination.name
+        with open(staged, 'w', encoding='utf-8', newline='\n') as w:
+            w.write(text + '\n')
+        if destination.is_file():
+            shutil.copymode(destination, staged)
+        staged.replace(destination)
+    print(text)
 
 
 # ---------------------------------------------------------------- main

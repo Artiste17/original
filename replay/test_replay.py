@@ -19,6 +19,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
 from unittest import mock
 
@@ -374,6 +375,37 @@ class ChainReportPaths(unittest.TestCase):
         record = self.check_only(storage, [])
         self.assertEqual(record['headers_file'], 'artifacts/chain/headers.dat')
         self.assertEqual(record['blocks_file'], 'artifacts/chain/blocks-2009.dat')
+
+    def test_partial_report_write_preserves_the_previous_report(self):
+        storage = self.root / 'artifacts' / 'chain'
+        previous = self.report.read_bytes()
+        if os.name == 'posix':
+            self.report.chmod(0o640)
+        previous_mode = self.report.stat().st_mode
+
+        @contextmanager
+        def open_with_write_error(path, mode='r', **kwargs):
+            with open(path, mode, **kwargs) as stream:
+                if mode != 'w':
+                    yield stream
+                    return
+
+                def write_prefix(text):
+                    stream.write(text[:8])
+                    raise OSError('simulated report write failure')
+
+                yield mock.Mock(write=write_prefix)
+
+        with mock.patch.object(fetch_chain, 'open', open_with_write_error, create=True):
+            with self.assertRaisesRegex(OSError, 'simulated report write failure'):
+                self.check_only(storage, [])
+
+        self.assertEqual(self.report.read_bytes(), previous)
+        self.assertCountEqual(self.report.parent.iterdir(), [self.report])
+        record = self.check_only(storage, [])
+        self.assertEqual(record['blocks_file'], 'artifacts/chain/blocks-2009.dat')
+        self.assertEqual(self.report.stat().st_mode, previous_mode)
+        self.assertCountEqual(self.report.parent.iterdir(), [self.report])
 
 
 if __name__ == '__main__':
