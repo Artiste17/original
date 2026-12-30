@@ -20,6 +20,10 @@ cp -a "$NODE/runs" "$OUT/runs"
 if command -v import >/dev/null; then
   DISPLAY=${DISPLAY:-:77} import -window root "$OUT/window.png" 2>/dev/null || echo "no window image" > "$OUT/window.txt"
 fi
-( cd "$OUT" && find . -type f ! -name SHA256SUMS -printf '%P\n' | LC_ALL=C sort | tr '\n' '\0' \
-    | xargs -0 sha256sum > SHA256SUMS )
+(
+  cd "$OUT"
+  find . -type f ! -path './SHA256SUMS' -printf '%P\0' |
+    LC_ALL=C sort -z |
+    xargs -0 sha256sum -- > SHA256SUMS
+)
 echo "captured $(grep -c . "$OUT/SHA256SUMS") files to $OUT"
