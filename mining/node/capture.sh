@@ -8,6 +8,7 @@
 # to its block file, so a copy taken while it runs is a valid prefix; the other files are as they stood then.
 # OUT holds the node's wallet: it belongs in private storage, not in a repository.
 set -euo pipefail
+unset CDPATH  # with CDPATH set, cd can print the directory or resolve a relative path elsewhere
 NODE=$(cd "$1" && pwd); OUT=$2
 HERE=$(cd "$(dirname "$0")" && pwd)
 [ -e "$OUT" ] && { echo "refusing: $OUT already exists"; exit 3; }

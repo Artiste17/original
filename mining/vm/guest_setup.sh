@@ -12,6 +12,7 @@
 # The clock: with no network after sealing there is no time server, and the program rejects a block whose
 # time is more than 2 hours ahead of its own. virtualbox-guest-utils keeps each guest's clock on the host's.
 set -euo pipefail
+unset CDPATH  # with CDPATH set, cd can print the directory or resolve a relative path elsewhere
 ROLE=${1:?irc | node1 | node2}
 HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$HERE/../.." && pwd)
 case "$ROLE" in

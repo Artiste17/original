@@ -4,6 +4,7 @@
 #
 #   bash mining/node/stop_node.sh NODE_DIR
 set -euo pipefail
+unset CDPATH  # with CDPATH set, cd can print the directory or resolve a relative path elsewhere
 NODE=$(cd "$1" && pwd)
 HERE=$(cd "$(dirname "$0")" && pwd)
 RUN=$(ls -d "$NODE"/runs/*/ | tail -1)

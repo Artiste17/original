@@ -8,6 +8,7 @@
 # The program's data goes to NODE_DIR/datadir, its debug.log to NODE_DIR, and this run's records to
 # NODE_DIR/runs/<UTC time>/. Every check must pass before the program starts; any failure stops here.
 set -euo pipefail
+unset CDPATH  # with CDPATH set, cd can print the directory or resolve a relative path elsewhere
 NODE=$(cd "$1" && pwd)
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../.." && pwd)

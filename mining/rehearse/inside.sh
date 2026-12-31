@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs inside the namespaces created by rehearse.sh; not meant to be called directly.
 set -euo pipefail
+unset CDPATH  # with CDPATH set, cd can print the directory or resolve a relative path elsewhere
 WORK=$1; ROOT=$2; MINUTES=$3; WAIT_MINUTES=${WAIT_MINUTES:-180}
 HERE=$(cd "$(dirname "$0")" && pwd)
 LOG="$WORK/rehearsal.txt"

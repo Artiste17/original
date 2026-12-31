@@ -12,6 +12,7 @@
 # Needs: wine (with 32-bit support), Xvfb, python3, unshare (util-linux), ip (iproute2), and a kernel that
 # allows unprivileged user namespaces.
 set -euo pipefail
+unset CDPATH  # with CDPATH set, cd can print the directory or resolve a relative path elsewhere
 
 STAGE=$(cd "$1" && pwd); BLOCKS=$(cd "$(dirname "$2")" && pwd)/$(basename "$2"); OUT=$3
 HERE=$(cd "$(dirname "$0")" && pwd)

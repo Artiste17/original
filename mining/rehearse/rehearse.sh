@@ -16,6 +16,7 @@
 #
 # Needs: wine, Xvfb, python3, unshare, nsenter, ip, ircd-hybrid (its service disabled; this starts its own).
 set -euo pipefail
+unset CDPATH  # with CDPATH set, cd can print the directory or resolve a relative path elsewhere
 STAGE=$(cd "$1" && pwd); OUT=$2; MINUTES=${3:-5}
 HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$HERE/../.." && pwd)
 for tool in wine wineserver winepath wineboot Xvfb python3 unshare nsenter ip ircd-hybrid; do
